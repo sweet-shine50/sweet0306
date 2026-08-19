@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>대학원생 연구·프로젝트 계획 노트</title>
+  <style>
+    :root {
+      --primary-color: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: #eef2ff;
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --danger-color: #ef4444;
+      --danger-hover: #dc2626;
+      --success-color: #10b981;
+      --warning-color: #f59e0b;
+      --radius: 12px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans KR", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 20px 16px 40px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    /* Layout Main */
+    .app-layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Form Section */
+    .form-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+      position: sticky;
+      top: 20px;
+    }
+
+    .form-card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary-color);
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .form-group label .required {
+      color: var(--danger-color);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      background-color: #fff;
+      transition: all 0.2s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    /* Sub-tasks section */
+    .subtasks-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .subtask-input {
+      margin-bottom: 6px;
+    }
+
+    /* Progress Range Slider */
+    .range-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .progress-val-badge {
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary-color);
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    /* Action Buttons */
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: #f1f5f9;
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background-color: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    /* Cards Section */
+    .cards-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .cards-section-header h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .card-count {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background-color: #e2e8f0;
+      padding: 2px 10px;
+      border-radius: 12px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--card-bg);
+      border: 2px dashed var(--border-color);
+      border-radius: var(--radius);
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .empty-state svg {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 12px;
+      stroke: var(--text-muted);
+      opacity: 0.6;
+    }
+
+    /* Individual Card Style */
+    .project-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .major-tag {
+      background-color: var(--primary-light);
+      color: var(--primary-color);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      word-break: break-all;
+    }
+
+    .d-day-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .d-day-tag.urgent {
+      background-color: #fee2e2;
+      color: var(--danger-color);
+    }
+
+    .d-day-tag.upcoming {
+      background-color: #fef3c7;
+      color: var(--warning-color);
+    }
+
+    .d-day-tag.normal {
+      background-color: #dcfce7;
+      color: var(--success-color);
+    }
+
+    .d-day-tag.past {
+      background-color: #f1f5f9;
+      color: var(--text-muted);
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .card-goal {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      background-color: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border-left: 3px solid var(--primary-color);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .todos-section {
+      margin-bottom: 14px;
+    }
+
+    .todos-section-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .todo-list {
+      list-style: none;
+    }
+
+    .todo-item {
+      font-size: 0.84rem;
+      color: var(--text-main);
+      padding: 3px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      word-break: break-word;
+    }
+
+    .todo-item::before {
+      content: "•";
+      color: var(--primary-color);
+      font-weight: bold;
+    }
+
+    /* Card Progress Bar */
+    .progress-container {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background-color: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-color), #6366f1);
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .btn-delete {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 4px;
+      transition: color 0.2s, background-color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-delete:hover {
+      color: var(--danger-color);
+      background-color: #fee2e2;
+    }
+
+    /* Responsive Media Queries */
+    @media (max-width: 768px) {
+      body {
+        padding: 14px 10px 30px;
+      }
+
+      .app-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .form-card {
+        position: static;
+      }
+
+      header h1 {
+        font-size: 1.5rem;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <h1>🎓 연구·프로젝트 계획 노트</h1>
+      <p>대학원 연구 및 과제 일정을 한눈에 정리하고 진행률을 관리하세요</p>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="app-layout">
+      
+      <!-- Left: Form Card -->
+      <section class="form-card">
+        <h2>
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"></path></svg>
+          새 프로젝트 입력
+        </h2>
+        <form id="projectForm">
+          
+          <div class="form-group">
+            <label for="title">프로젝트 제목 <span class="required">*</span></label>
+            <input type="text" id="title" class="form-control" placeholder="예: 딥러닝 기반 논문 실험 및 작성" required>
+          </div>
+
+          <div class="form-group">
+            <label for="major">전공 분야 <span class="required">*</span></label>
+            <input type="text" id="major" class="form-control" placeholder="예: 컴퓨터공학 / 인공지능" required>
+          </div>
+
+          <div class="form-group">
+            <label for="goal">연구 / 프로젝트 목표 <span class="required">*</span></label>
+            <textarea id="goal" class="form-control" placeholder="달성하고자 하는 최종 목표를 입력하세요" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <div class="subtasks-title">해야 할 일 (최대 3개)</div>
+            <input type="text" id="todo1" class="form-control subtask-input" placeholder="1. 선행 연구 문헌 조사">
+            <input type="text" id="todo2" class="form-control subtask-input" placeholder="2. 데이터셋 전처리 및 베이스라인 구축">
+            <input type="text" id="todo3" class="form-control subtask-input" placeholder="3. 실험 결과 분석 및 초안 작성">
+          </div>
+
+          <div class="form-group">
+            <label for="dueDate">완료 예정일 <span class="required">*</span></label>
+            <input type="date" id="dueDate" class="form-control" required>
+          </div>
+
+          <div class="form-group">
+            <div class="range-header">
+              <label for="progress">현재 진행률</label>
+              <span id="progressValue" class="progress-val-badge">0%</span>
+            </div>
+            <input type="range" id="progress" min="0" max="100" value="0">
+          </div>
+
+          <!-- Buttons -->
+          <div class="button-group">
+            <button type="button" id="resetBtn" class="btn btn-secondary">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+              초기화
+            </button>
+            <button type="submit" class="btn btn-primary">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"></path></svg>
+              카드 추가
+            </button>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- Right: Cards Section -->
+      <section class="cards-section">
+        <div class="cards-section-header">
+          <h2>내 프로젝트 카드</h2>
+          <span id="cardCount" class="card-count">총 0개</span>
+        </div>
+
+        <div id="cardsGrid" class="cards-grid">
+          <!-- Dynamically Generated Cards Will Appear Here -->
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    // State management
+    const LOCAL_STORAGE_KEY = 'grad_project_cards_data';
+    let projects = [];
+
+    // DOM Elements
+    const projectForm = document.getElementById('projectForm');
+    const resetBtn = document.getElementById('resetBtn');
+    const progressInput = document.getElementById('progress');
+    const progressValueDisplay = document.getElementById('progressValue');
+    const cardsGrid = document.getElementById('cardsGrid');
+    const cardCountDisplay = document.getElementById('cardCount');
+
+    // Init
+    document.addEventListener('DOMContentLoaded', () => {
+      loadProjects();
+      renderCards();
+      setTodayAsMinDueDate();
+    });
+
+    // Update slider live display
+    progressInput.addEventListener('input', (e) => {
+      progressValueDisplay.textContent = `${e.target.value}%`;
+    });
+
+    // Set today's date placeholder or recommendation (optional)
+    function setTodayAsMinDueDate() {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('dueDate').setAttribute('min', today);
+    }
+
+    // Reset Form Event
+    resetBtn.addEventListener('click', () => {
+      resetForm();
+    });
+
+    function resetForm() {
+      projectForm.reset();
+      progressValueDisplay.textContent = '0%';
+    }
+
+    // Form Submit (Add New Project)
+    projectForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const title = document.getElementById('title').value.trim();
+      const major = document.getElementById('major').value.trim();
+      const goal = document.getElementById('goal').value.trim();
+      
+      const todo1 = document.getElementById('todo1').value.trim();
+      const todo2 = document.getElementById('todo2').value.trim();
+      const todo3 = document.getElementById('todo3').value.trim();
+      const todos = [todo1, todo2, todo3].filter(t => t.length > 0);
+
+      const dueDate = document.getElementById('dueDate').value;
+      const progress = parseInt(progressInput.value, 10);
+
+      const newProject = {
+        id: 'proj_' + Date.now(),
+        title,
+        major,
+        goal,
+        todos,
+        dueDate,
+        progress,
+        createdAt: new Date().toISOString()
+      };
+
+      projects.unshift(newProject);
+      saveProjects();
+      renderCards();
+      resetForm();
+    });
+
+    // Storage Helpers
+    function saveProjects() {
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(projects));
+    }
+
+    function loadProjects() {
+      const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
+      if (stored) {
+        try {
+          projects = JSON.parse(stored);
+        } catch (e) {
+          projects = [];
+        }
+      }
+    }
+
+    // Delete Card
+    function deleteProject(id) {
+      if (confirm('이 프로젝트 카드를 삭제하시겠습니까?')) {
+        projects = projects.filter(p => p.id !== id);
+        saveProjects();
+        renderCards();
+      }
+    }
+
+    // Calculate D-day
+    function getDDayInfo(dueDateStr) {
+      if (!dueDateStr) return { text: '-', statusClass: 'past' };
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const targetDate = new Date(dueDateStr);
+      targetDate.setHours(0, 0, 0, 0);
+
+      const diffTime = targetDate - today;
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+      if (diffDays === 0) {
+        return { text: 'D-Day', statusClass: 'urgent' };
+      } else if (diffDays > 0) {
+        if (diffDays <= 3) {
+          return { text: `D-${diffDays}`, statusClass: 'urgent' };
+        } else if (diffDays <= 7) {
+          return { text: `D-${diffDays}`, statusClass: 'upcoming' };
+        } else {
+          return { text: `D-${diffDays}`, statusClass: 'normal' };
+        }
+      } else {
+        return { text: `D+${Math.abs(diffDays)} (지남)`, statusClass: 'past' };
+      }
+    }
+
+    // Escape HTML to prevent XSS
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Render Cards
+    function renderCards() {
+      cardCountDisplay.textContent = `총 ${projects.length}개`;
+
+      if (projects.length === 0) {
+        cardsGrid.innerHTML = `
+          <div class="empty-state">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+            <p style="font-weight: 600; margin-bottom: 4px;">등록된 프로젝트 카드가 없습니다.</p>
+            <p style="font-size: 0.85rem;">왼쪽 입력 폼에서 연구 및 과제 계획을 새로 추가해보세요!</p>
+          </div>
+        `;
+        return;
+      }
+
+      cardsGrid.innerHTML = projects.map(proj => {
+        const dday = getDDayInfo(proj.dueDate);
+        const escapedTitle = escapeHtml(proj.title);
+        const escapedMajor = escapeHtml(proj.major);
+        const escapedGoal = escapeHtml(proj.goal);
+        
+        const todosHtml = proj.todos && proj.todos.length > 0 
+          ? `
+            <div class="todos-section">
+              <div class="todos-section-title">📌 해야 할 일</div>
+              <ul class="todo-list">
+                ${proj.todos.map(t => `<li class="todo-item">${escapeHtml(t)}</li>`).join('')}
+              </ul>
+            </div>
+          ` 
+          : '';
+
+        return `
+          <article class="project-card" id="${proj.id}">
+            <div>
+              <div class="card-top">
+                <span class="major-tag">${escapedMajor}</span>
+                <span class="d-day-tag ${dday.statusClass}">${dday.text}</span>
+              </div>
+              
+              <h3 class="card-title">${escapedTitle}</h3>
+              <div class="card-goal">${escapedGoal}</div>
+
+              ${todosHtml}
+            </div>
+
+            <div>
+              <div class="progress-container">
+                <div class="progress-info">
+                  <span>진행률</span>
+                  <span>${proj.progress}%</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill" style="width: ${proj.progress}%;"></div>
+                </div>
+              </div>
+
+              <div class="card-footer">
+                <span>📅 완료 예정: ${proj.dueDate || '-'}</span>
+                <button type="button" class="btn-delete" onclick="deleteProject('${proj.id}')" title="카드 삭제">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                  삭제
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+  </script>
+</body>
+</html>
